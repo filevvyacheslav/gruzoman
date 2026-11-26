@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gruzoman — Запчасти для грузовиков и автобусов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    document.documentElement.classList.add('js-anim');
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="header-logo" href="#top" aria-label="Gruzoman" aria-disabled="true" tabindex="-1">
+        <img src="assets/logo-1.webp" alt="Gruzoman" width="320" height="166" />
+      </a>
+
+      <button type="button" class="btn-catalog" aria-disabled="true">
+        <img class="btn-catalog__icon" src="assets/icon-catalog.svg" alt="" width="20" height="20" />
+        <span class="btn-catalog__label">КАТАЛОГ</span>
+      </button>
+
+      <div class="header-search">
+        <input
+          type="search"
+          class="header-search__input"
+          placeholder="Поиск по названию, артикулу или бренду"
+          aria-label="Поиск по названию, артикулу или бренду"
+          readonly
+        />
+        <span class="header-search__icon" aria-hidden="true">
+          <img src="assets/icon-search.svg" alt="" width="24" height="24" />
+        </span>
+      </div>
+
+      <nav class="header-nav" aria-label="Основное меню">
+        <button type="button" class="header-nav__link" aria-disabled="true">О компании</button>
+        <button type="button" class="header-nav__link" aria-disabled="true">Доставка и оплата</button>
+        <button type="button" class="header-nav__link" aria-disabled="true">Контакты</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="header-action-btn header-action-btn--desktop" aria-label="Личный кабинет" aria-disabled="true">
+          <img src="assets/icon-user.svg" alt="" width="24" height="24" />
+        </button>
+
+        <button type="button" class="header-action-btn header-action-btn--desktop" aria-label="Избранное" aria-disabled="true">
+          <img src="assets/icon-heart.svg" alt="" width="24" height="24" />
+          <span class="header-badge">99+</span>
+        </button>
+
+        <button type="button" class="header-action-btn header-action-btn--mobile-only" aria-label="Меню" aria-disabled="true">
+          <svg class="icon-burger" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 6H21" stroke="#141819" stroke-width="2" stroke-linecap="round" />
+            <path d="M3 12H21" stroke="#141819" stroke-width="2" stroke-linecap="round" />
+            <path d="M3 18H21" stroke="#141819" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <button type="button" class="header-action-btn" aria-label="Корзина" aria-disabled="true">
+          <img src="assets/icon-cart.svg" alt="" width="24" height="24" />
+          <span class="header-badge">7</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Block -->
+    <section class="hero" aria-label="Главный экран">
+      <div class="hero-content">
+        <h1 class="hero-title typing-pending" id="heroTitle">
+          <span class="hero-title__accent">ЗАПЧАСТИ ДЛЯ ГРУЗОВИКОВ И АВТОБУСОВ</span>
+          <span class="hero-title__dark">ВСЁ НЕОБХОДИМОЕ В ОДНОМ КАТАЛОГЕ</span>
+        </h1>
+
+        <div class="hero-row">
+          <div class="hero-buttons">
+            <button type="button" class="hero-btn hero-btn--primary" id="heroBtnCatalog">
+              <span class="hero-btn__bg" aria-hidden="true"></span>
+              <span class="hero-btn__text typing-pending">Перейти в каталог</span>
+            </button>
+
+            <button type="button" class="hero-btn hero-btn--outline" id="heroBtnCheck">
+              <span class="hero-btn__bg" aria-hidden="true"></span>
+              <span class="hero-btn__text typing-pending">Уточнить наличие</span>
+            </button>
+          </div>
+
+          <p class="hero-desc typing-pending" id="heroDesc">
+            Подбирайте запчасти по названию, артикулу или производителю. Комплектующие для отечественной и импортной грузовой техники. Самовывоз и отправка транспортными компаниями.
+          </p>
+        </div>
+      </div>
+
+      <!-- Hero Visual Stage -->
+      <div class="hero-stage" id="heroStage">
+        <div class="hero-parts" id="heroParts" aria-hidden="true">
+          <div class="hero-part" data-part="1">
+            <img src="assets/part-1.webp" alt="Двигатель КАМАЗ на паллете" width="267" height="216" />
+          </div>
+          <div class="hero-part" data-part="2">
+            <img src="assets/part-2.webp" alt="Коробка передач на паллете" width="267" height="162" />
+          </div>
+          <div class="hero-part" data-part="3">
+            <img src="assets/part-3.webp" alt="Радиатор охлаждения на паллете" width="267" height="165" />
+          </div>
+          <div class="hero-part" data-part="4">
+            <img src="assets/part-4.webp" alt="Колесо грузовое на паллете" width="267" height="194" />
+          </div>
+          <div class="hero-part" data-part="5">
+            <img src="assets/part-5.webp" alt="Мост с рессорами на паллете" width="267" height="164" />
+          </div>
+        </div>
+
+        <div class="hero-logo2" id="heroLogo2" aria-hidden="true">
+          <img src="assets/logo-2.webp" alt="" width="673" height="176" />
+        </div>
+
+        <div class="hero-truck" id="heroTruck" aria-hidden="true">
+          <img class="hero-truck__body" src="assets/truck.webp" alt="" width="1600" height="378" />
+          <img class="hero-truck__light" id="heroHeadlight" src="assets/headlight.webp" alt="" width="300" height="188" />
+        </div>
+
+        <div class="hero-concrete" id="heroConcrete" aria-hidden="true">
+          <img src="assets/concrete.webp" alt="" width="2560" height="111" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands-section" id="brandsSection" aria-labelledby="brandsHeading">
+      <div class="brands-head">
+        <h2 class="brands-title" id="brandsHeading">ЗАПЧАСТИ ПО МАРКАМ ТЕХНИКИ</h2>
+        <p class="brands-desc">
+          Выберите производителя или марку техники, чтобы перейти к соответствующему ассортименту
+        </p>
+      </div>
+
+      <div class="brands-grid">
+        <button type="button" class="brand-card" aria-disabled="true">
+          <span class="brand-card__img">
+            <img src="assets/brand-kamaz.webp" alt="КАМАЗ" width="522" height="292" loading="lazy" />
+          </span>
+          <span class="brand-card__name">КАМАЗ</span>
+        </button>
+
+        <button type="button" class="brand-card" aria-disabled="true">
+          <span class="brand-card__img">
+            <img src="assets/brand-maz.webp" alt="МАЗ" width="522" height="292" loading="lazy" />
+          </span>
+          <span class="brand-card__name">МАЗ</span>
+        </button>
+
+        <button type="button" class="brand-card" aria-disabled="true">
+          <span class="brand-card__img">
+            <img src="assets/brand-ural.webp" alt="УРАЛ" width="522" height="292" loading="lazy" />
+          </span>
+          <span class="brand-card__name">УРАЛ</span>
+        </button>
+
+        <button type="button" class="brand-card" aria-disabled="true">
+          <span class="brand-card__img">
+            <img src="assets/brand-gazon.webp" alt="ГАЗОН NEXT" width="522" height="292" loading="lazy" />
+          </span>
+          <span class="brand-card__name">ГАЗОН NEXT</span>
+        </button>
+
+        <button type="button" class="brand-card" aria-disabled="true">
+          <span class="brand-card__img">
+            <img src="assets/brand-gazel.webp" alt="ГАЗЕЛЬ NEXT" width="522" height="292" loading="lazy" />
+          </span>
+          <span class="brand-card__name">ГАЗЕЛЬ NEXT</span>
+        </button>
+
+        <button type="button" class="brand-card" aria-disabled="true">
+          <span class="brand-card__img">
+            <img src="assets/brand-liaz.webp" alt="ЛИАЗ" width="522" height="292" loading="lazy" />
+          </span>
+          <span class="brand-card__name">ЛИАЗ</span>
+        </button>
+
+        <button type="button" class="brand-card" aria-disabled="true">
+          <span class="brand-card__img">
+            <img src="assets/brand-nefaz.webp" alt="НЕФАЗ" width="522" height="292" loading="lazy" />
+          </span>
+          <span class="brand-card__name">НЕФАЗ</span>
+        </button>
+
+        <button type="button" class="brand-card" aria-disabled="true">
+          <span class="brand-card__img">
+            <img src="assets/brand-paz.webp" alt="ПАЗ" width="522" height="292" loading="lazy" />
+          </span>
+          <span class="brand-card__name">ПАЗ</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cookie Banner -->
+  <aside class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Уведомление об использовании cookie" aria-hidden="true">
+    <div class="cookie-shell" id="cookieShell">
+      <div class="cookie-card" id="cookieCard">
+        <div class="cookie-card__inner" id="cookieInner">
+          <p class="cookie-text">
+            Продолжая пользоваться этим сайтом, вы соглашаетесь на использование cookie и обработку данных в соответствии с <a href="#privacy" class="cookie-link" onclick="return false;">Политикой конфиденциальности</a>
+          </p>
+          <button type="button" class="cookie-accept-btn" id="cookieAcceptBtn">Принять</button>
+        </div>
+      </div>
+
+      <div class="cookie-truck" id="cookieTruck" aria-hidden="true">
+        <img class="cookie-truck__body" src="assets/cookie-truck.webp" alt="" width="792" height="229" />
+      </div>
+    </div>
+  </aside>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
