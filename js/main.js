@@ -29,7 +29,8 @@
    * All wrapped lines reveal left-to-right simultaneously regardless of row count.
    */
   function prepareHorizontalTyping(el, durationMs) {
-    if (!el) return;
+    if (!el || el.dataset.typingPrepared === '1') return;
+    el.dataset.typingPrepared = '1';
 
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
     const textNodes = [];
@@ -95,6 +96,103 @@
   function revealTyping(el) {
     if (!el) return;
     el.classList.add('is-typing');
+  }
+
+  /**
+   * Apply the same left-to-right simultaneous multi-row heading animation
+   * to all headings on the page (h1, h2, .h1, .h2) triggered on scroll/visibility.
+   */
+  function initSectionHeadingAnimations() {
+    const seen = new Set();
+    const headings = Array.from(document.querySelectorAll('h1, h2, .h1, .h2')).filter((el) => {
+      if (el === heroTitle || seen.has(el)) return false;
+      seen.add(el);
+      return true;
+    });
+
+    if (headings.length === 0) return;
+
+    if (prefersReducedMotion) {
+      for (const h of headings) {
+        h.classList.remove('typing-pending');
+      }
+      return;
+    }
+
+    for (const h of headings) {
+      prepareHorizontalTyping(h, 950);
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      for (const h of headings) {
+        revealTyping(h);
+      }
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const target = entry.target;
+            const reg = typingRegistry.find((r) => r.el === target);
+            if (reg) updateTypingDelays(reg);
+            revealTyping(target);
+            observer.unobserve(target);
+          }
+        }
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    for (const h of headings) {
+      observer.observe(h);
+    }
+  }
+
+  /**
+   * Smooth sequential bottom-up reveal for brand cards in the Brands section.
+   */
+  function initBrandsCardsAnimation() {
+    const grids = Array.from(document.querySelectorAll('.brands-grid'));
+    if (grids.length === 0) return;
+
+    for (const grid of grids) {
+      const cards = Array.from(grid.querySelectorAll('.brand-card'));
+      cards.forEach((card, idx) => {
+        card.style.setProperty('--card-idx', String(idx));
+      });
+
+      const showCards = () => {
+        cards.forEach((card, idx) => {
+          card.classList.add('is-card-visible');
+          setTimeout(() => {
+            card.classList.add('is-card-ready');
+          }, 660 + idx * 85);
+        });
+      };
+
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        cards.forEach((card) => {
+          card.classList.add('is-card-visible', 'is-card-ready');
+        });
+        continue;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              setTimeout(showCards, 180);
+              observer.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      );
+
+      observer.observe(grid);
+    }
   }
 
   function easeOutCubic(t) {
@@ -266,6 +364,9 @@
   });
 
   function runChoreography() {
+    initSectionHeadingAnimations();
+    initBrandsCardsAnimation();
+
     if (prefersReducedMotion) {
       heroTitle.classList.remove('typing-pending');
       heroDesc.classList.remove('typing-pending');

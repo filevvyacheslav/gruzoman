@@ -1,32 +1,53 @@
 /* ==========================================================================
-   Gruzoman — Base & Design Tokens
-   Breakpoints:
-     Desktop: >= 1200px (64px padding)
-     Tablet:  640px .. 1199px (36px padding)
-     Mobile:  < 640px (24px padding)
+   Gruzoman — Design System: Tokens, Reset, Typography & Buttons
+   Design System Breakpoints:
+     Desktop: >= 1025px (default)
+     Tablet:  <= 1024px
+     Mobile:  <= 767px
    ========================================================================== */
 
 :root {
-  --bg-page: #ffffff;
-  --bg-hero: #e7edf1;
-  --bg-control: #f4f6f8;
-  --bg-cookie: #1a2028;
+  /* Palette */
+  --color-white: #ffffff;
+  --color-bg: #f4f6f8;
+  --color-bg-dark: #e7edf1;
+  --color-gray: #7a848f;
+  --color-gray-dark: #58595b;
+  --color-dark: #1a2028;
+  --color-accent-blue: #0f89cb;
+  --color-btn-base: #0082c8;
+  --bg-btn: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.2) 100%),
+    linear-gradient(#0082c8, #0082c8);
+  --bg-btn-hover: #0f71a6;
+  --color-btn-hover: #0f71a6;
+  --color-yellow: #f5b800;
+  --color-red: #d21b1e;
+  --color-green: #3da515;
 
-  --color-blue: #0d8cd2;
-  --color-blue-bright: #1695d8;
-  --color-blue-deep: #0b83c6;
-  --color-blue-link: #1c90ce;
-  --color-dark: #141819;
-  --color-text: #4b5258;
-  --color-muted: #7a848f;
+  /* Semantic Aliases */
+  --bg-page: var(--color-white);
+  --bg-hero: var(--color-bg-dark);
+  --bg-control: var(--color-bg);
+  --bg-cookie: var(--color-dark);
+  --color-blue: var(--color-accent-blue);
+  --color-blue-link: var(--color-accent-blue);
+  --color-text: var(--color-gray-dark);
+  --color-muted: var(--color-gray);
   --color-border: #eceff2;
 
+  /* Layout Spacing */
   --pad-x: 64px;
   --section-gap: 100px;
 
-  --font-display: 'Oswald', sans-serif;
+  /* Fonts */
+  --font-heading: 'Oswald', sans-serif;
+  --font-display: var(--font-heading);
   --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
 
 *,
 *::before,
@@ -43,7 +64,7 @@ body {
   background-color: var(--bg-page);
   color: var(--color-dark);
   font-family: var(--font-body);
-  line-height: 1.4;
+  line-height: 1.5;
   overflow-x: hidden;
 }
 
@@ -56,6 +77,272 @@ img {
 button,
 input {
   font-family: inherit;
+}
+
+/* ==========================================================================
+   Global Typography (Desktop default >= 1025px)
+   ========================================================================== */
+
+h1,
+.h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 96px;
+  line-height: 1.2;
+}
+
+h2,
+.h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 1.2;
+}
+
+h4,
+.h4 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.p1 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+
+.p2 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.p3 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.p4 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Global Button Components (.btn-1 .. .btn-4)
+   ========================================================================== */
+
+.btn-1,
+.btn-2,
+.btn-3,
+.btn-4 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.22s ease, background-color 0.22s ease, border-color 0.22s ease,
+    color 0.22s ease, transform 0.2s ease;
+}
+
+.btn-1 {
+  height: 100px;
+  padding-inline: 100px;
+  border: 0;
+  background: var(--bg-btn);
+  color: var(--color-white);
+  font-size: 20px;
+}
+
+.btn-1:hover {
+  background: var(--bg-btn-hover);
+}
+
+.btn-2 {
+  height: 100px;
+  padding-inline: 100px;
+  border: 2px solid var(--color-accent-blue);
+  background: transparent;
+  color: var(--color-accent-blue);
+  font-size: 20px;
+}
+
+.btn-2:hover {
+  border-color: var(--bg-btn-hover);
+  color: var(--bg-btn-hover);
+  background: rgba(15, 137, 203, 0.08);
+}
+
+.btn-3 {
+  height: 70px;
+  padding-inline: 40px;
+  gap: 12px;
+  border: 0;
+  background: var(--bg-btn);
+  color: var(--color-white);
+  font-size: 16px;
+}
+
+.btn-3:hover {
+  background: var(--bg-btn-hover);
+}
+
+.btn-4 {
+  height: 70px;
+  padding-inline: 40px;
+  gap: 12px;
+  border: 2px solid var(--color-accent-blue);
+  background: transparent;
+  color: var(--color-accent-blue);
+  font-size: 16px;
+}
+
+.btn-4:hover {
+  border-color: var(--bg-btn-hover);
+  color: var(--bg-btn-hover);
+  background: rgba(15, 137, 203, 0.08);
+}
+
+.btn-3 svg,
+.btn-3 img,
+.btn-4 svg,
+.btn-4 img {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Design System Responsive Rules: Tablet <= 1024px */
+@media (max-width: 1024px) {
+  h1,
+  .h1 {
+    font-size: 48px;
+  }
+
+  h2,
+  .h2 {
+    font-size: 32px;
+  }
+
+  h4,
+  .h4 {
+    font-size: 16px;
+  }
+
+  .p1 {
+    font-size: 18px;
+  }
+
+  .p2 {
+    font-size: 16px;
+  }
+
+  .btn-1,
+  .btn-2,
+  .btn-3,
+  .btn-4 {
+    border-radius: 12px;
+  }
+
+  .btn-1,
+  .btn-2 {
+    height: 60px;
+    padding-inline: 40px;
+    font-size: 16px;
+  }
+
+  .btn-3,
+  .btn-4 {
+    height: 50px;
+    padding-inline: 16px;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .btn-3 svg,
+  .btn-3 img,
+  .btn-4 svg,
+  .btn-4 img {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Design System Responsive Rules: Mobile <= 767px */
+@media (max-width: 767px) {
+  h1,
+  .h1 {
+    font-size: 36px;
+  }
+
+  h2,
+  .h2 {
+    font-size: 26px;
+  }
+
+  h4,
+  .h4 {
+    font-size: 16px;
+  }
+
+  .p1 {
+    font-size: 16px;
+  }
+
+  .p2 {
+    font-size: 16px;
+  }
+
+  .btn-1,
+  .btn-2,
+  .btn-3,
+  .btn-4 {
+    border-radius: 12px;
+  }
+
+  .btn-1,
+  .btn-2 {
+    height: 60px;
+    padding-inline: 40px;
+    font-size: 16px;
+  }
+
+  .btn-3,
+  .btn-4 {
+    height: 50px;
+    padding-inline: 16px;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .btn-3 svg,
+  .btn-3 img,
+  .btn-4 svg,
+  .btn-4 img {
+    width: 14px;
+    height: 14px;
+  }
 }
 
 /* ==========================================================================
@@ -99,8 +386,8 @@ input {
   margin-right: calc(16px - clamp(14px, 2.5vw, 48px));
   border: 0;
   border-radius: 16px;
-  background: linear-gradient(180deg, #1594d7 0%, #0a83c5 100%);
-  color: #ffffff;
+  background: var(--bg-btn);
+  color: var(--color-white);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -170,7 +457,7 @@ input {
   padding: 0;
   border: 0;
   background: transparent;
-  color: #3d4247;
+  color: var(--color-gray-dark);
   font-size: 16px;
   font-weight: 400;
   white-space: nowrap;
@@ -216,8 +503,8 @@ input {
   min-width: 28px;
   padding: 0 5px;
   border-radius: 999px;
-  background: #0b87ca;
-  color: #ffffff;
+  background: var(--color-accent-blue);
+  color: var(--color-white);
   font-size: 10px;
   font-weight: 700;
   line-height: 20px;
@@ -253,7 +540,7 @@ input {
 
 .hero-title {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-weight: 600;
   /* Adaptive to content width so Desktop fills 100% in 2 balanced lines */
   font-size: 5.15cqi;
@@ -264,7 +551,7 @@ input {
 }
 
 .hero-title__accent {
-  color: var(--color-blue);
+  color: var(--color-accent-blue);
 }
 
 .hero-title__dark {
@@ -312,21 +599,22 @@ input {
 }
 
 .hero-btn--primary .hero-btn__bg {
-  background: linear-gradient(180deg, #1695d8 0%, #0b84c7 100%);
-  box-shadow: 0 18px 34px -8px rgba(13, 140, 210, 0.42);
+  background: var(--bg-btn);
+  box-shadow: 0 18px 34px -8px rgba(15, 137, 203, 0.4);
 }
 
 .hero-btn--primary .hero-btn__text {
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .hero-btn--outline .hero-btn__bg {
   background: rgba(255, 255, 255, 0.14);
-  border: 1.5px solid #0e8ad0;
+  border: 2px solid var(--color-accent-blue);
 }
 
 .hero-btn--outline .hero-btn__text {
-  color: #0e8ad0;
+  color: var(--color-accent-blue);
+  transition: color 0.2s ease;
 }
 
 .hero-btn__text {
@@ -335,16 +623,19 @@ input {
 }
 
 .hero-btn--primary {
-  transition: transform 0.2s ease, filter 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .hero-btn--primary:hover {
   transform: translateY(-2px);
-  filter: brightness(1.04);
+}
+
+.hero-btn--primary:hover .hero-btn__bg {
+  background: var(--bg-btn-hover);
 }
 
 .hero-btn--outline {
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .hero-btn--outline:hover {
@@ -352,7 +643,12 @@ input {
 }
 
 .hero-btn--outline:hover .hero-btn__bg {
-  background: rgba(14, 138, 208, 0.08);
+  background: rgba(15, 137, 203, 0.08);
+  border-color: var(--bg-btn-hover);
+}
+
+.hero-btn--outline:hover .hero-btn__text {
+  color: var(--bg-btn-hover);
 }
 
 .hero-desc {
@@ -362,14 +658,18 @@ input {
   font-weight: 400;
   letter-spacing: 0.02em;
   line-height: 1.6;
-  color: #58595b;
+  color: var(--color-gray-dark);
 }
 
 /* ==========================================================================
    Text & Button Reveal Animations
    ========================================================================== */
 
-.js-anim .typing-pending {
+.js-anim .typing-pending,
+.js-anim h1:not([data-typing-prepared]),
+.js-anim h2:not([data-typing-prepared]),
+.js-anim .h1:not([data-typing-prepared]),
+.js-anim .h2:not([data-typing-prepared]) {
   opacity: 0;
 }
 
@@ -391,7 +691,8 @@ input {
 /* Button background left-to-right wipe */
 .js-anim .hero-btn__bg {
   clip-path: inset(-24px 100% -36px -24px);
-  transition: clip-path 0.75s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+  transition: clip-path 0.75s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease,
+    background-color 0.22s ease, border-color 0.22s ease;
 }
 
 .hero-btn.is-bg-visible .hero-btn__bg {
@@ -569,10 +870,10 @@ input {
 
 .brands-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-weight: 700;
   font-size: 48px;
-  line-height: 1.1;
+  line-height: 1.2;
   text-transform: uppercase;
   color: var(--color-dark);
 }
@@ -581,8 +882,8 @@ input {
   margin: 0;
   max-width: 440px;
   font-size: 18px;
-  line-height: 1.45;
-  color: #4b5258;
+  line-height: 1.5;
+  color: var(--color-gray-dark);
 }
 
 .brands-grid {
@@ -599,16 +900,38 @@ input {
   padding: 24px 16px;
   border: 1px solid var(--color-border);
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--color-white);
   box-shadow: 0 4px 18px rgba(17, 30, 45, 0.04);
   cursor: default;
   transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
 }
 
+/* Staggered smooth bottom-up reveal for brand cards */
+.js-anim .brand-card {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+  transition-delay: calc(var(--card-idx, 0) * 85ms);
+}
+
+.js-anim .brand-card.is-card-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-anim .brand-card.is-card-ready {
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+  transition-delay: 0ms;
+}
+
 .brand-card:hover {
-  border-color: var(--color-blue);
-  box-shadow: 0 0 0 1px var(--color-blue), 0 8px 24px rgba(13, 140, 210, 0.12);
+  border-color: var(--color-accent-blue);
+  box-shadow: 0 0 0 1px var(--color-accent-blue), 0 8px 24px rgba(15, 137, 203, 0.12);
   transform: translateY(-2px);
+  transition-delay: 0ms;
 }
 
 .brand-card__img {
@@ -634,7 +957,7 @@ input {
 }
 
 .brand-card:hover .brand-card__name {
-  color: var(--color-blue);
+  color: var(--color-accent-blue);
 }
 
 /* ==========================================================================
@@ -694,11 +1017,11 @@ input {
   max-width: 412px;
   font-size: 14px;
   line-height: 1.5;
-  color: #f4f7fa;
+  color: var(--color-bg);
 }
 
 .cookie-link {
-  color: var(--color-blue-link);
+  color: var(--color-accent-blue);
   text-decoration: none;
 }
 
@@ -712,16 +1035,16 @@ input {
   height: 70px;
   border: 0;
   border-radius: 16px;
-  background: linear-gradient(180deg, #1d90ce 0%, #148ccc 100%);
-  color: #ffffff;
+  background: var(--bg-btn);
+  color: var(--color-white);
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
-  transition: filter 0.2s ease, transform 0.2s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .cookie-accept-btn:hover {
-  filter: brightness(1.07);
+  background: var(--bg-btn-hover);
 }
 
 .cookie-accept-btn:active {
@@ -746,7 +1069,7 @@ input {
 }
 
 /* ==========================================================================
-   Tablet Breakpoint (640px .. 1199px)
+   Existing Screens — Tablet Breakpoint (640px .. 1199px)
    ========================================================================== */
 
 @media (max-width: 1199px) {
@@ -943,7 +1266,7 @@ input {
 }
 
 /* ==========================================================================
-   Mobile Breakpoint (< 640px)
+   Existing Screens — Mobile Breakpoint (< 640px)
    ========================================================================== */
 
 @media (max-width: 639px) {
@@ -1098,13 +1421,18 @@ input {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  h1,
+  h2,
+  .h1,
+  .h2,
   .t-char,
   .hero-btn__bg,
   .hero-concrete,
   .hero-logo2,
   .hero-part,
   .hero-truck,
-  .hero-truck__light {
+  .hero-truck__light,
+  .brand-card {
     transition: none !important;
     animation: none !important;
     opacity: 1 !important;
